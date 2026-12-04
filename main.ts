@@ -13,13 +13,18 @@ const CANDIDATES: readonly string[] = [
   "HR wants our brutally honest feedback in an anonymous survey that starts by asking for our employee ID.",
   "I accidentally hit reply-all on my resignation letter, and three coworkers asked for the template.",
   "I finally reached inbox zero, which is how I learned the mail server had been down since Tuesday.",
+  // Revision 2: the manager asking (publicly, via reply-all) is a bigger turn than coworkers asking:
+  // the authority figure wants out too, and the reply-all echo gives the punchline its rhythm.
+  "I accidentally replied-all with my resignation letter, and my manager replied-all asking for the template.",
 ];
-const PICK = 3;
+const PICK = CANDIDATES.length - 1;
 
 function check(text: string): string {
   const chars = [...text].length;
   if (text.trim().length === 0) throw new Error("entry is blank");
   if (chars > MAX_CHARS) throw new Error(`entry is ${chars} chars, over ${MAX_CHARS}`);
+  // Plain ASCII on one line, no trailing newline: bytes == chars, and fewer bytes wins an exact tie.
+  if (!/^[\x20-\x7e]+$/.test(text)) throw new Error("entry must be one line of printable ASCII");
   // One sentence: exactly one terminal mark, at the very end.
   const terminals = text.match(/[.!?]/g) ?? [];
   if (terminals.length !== 1 || !/[.!?]$/.test(text)) throw new Error("entry is not exactly one sentence");
