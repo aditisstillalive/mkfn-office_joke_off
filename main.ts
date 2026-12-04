@@ -15,7 +15,8 @@ const CANDIDATES: readonly string[] = [
   "I finally reached inbox zero, which is how I learned the mail server had been down since Tuesday.",
   // Revision 2: the manager asking (publicly, via reply-all) is a bigger turn than coworkers asking:
   // the authority figure wants out too, and the reply-all echo gives the punchline its rhythm.
-  "I accidentally replied-all with my resignation letter, and my manager replied-all asking for the template.",
+  // Review polish: "hit reply-all on" is the natural idiom for the setup; the punchline keeps "replied-all".
+  "I accidentally hit reply-all on my resignation letter, and my manager replied-all asking for the template.",
 ];
 const PICK = CANDIDATES.length - 1;
 
